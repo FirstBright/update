@@ -5,11 +5,11 @@ from __future__ import annotations
 import getpass
 import os
 import re
+from dataclasses import replace
 from pathlib import Path
 
 import certifi
-from dataclasses import replace
-from korail_api import KorailClient, KorailConfig
+from korail_py_sdk import KorailClient, KorailConfig
 
 CREDENTIALS_FILE = Path(__file__).parent / "korail_credentials.txt"
 # Shared by everyone the maintainer sends the zip to (Telegram bot token); never in git.

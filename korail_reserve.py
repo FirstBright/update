@@ -1,13 +1,9 @@
 """
-Poll KORAIL for an available train in a date/time window and reserve it
-(hold only — does NOT pay). Uses korail-api.
+Use korail-py-SDK to find an available train in a date/time window.
+The default dry run previews the train. Pass --live to place an unpaid hold.
 
-Credentials come from (in order): --id/--password CLI args, KORAIL_ID /
-KORAIL_PASSWORD env vars, korail_credentials.txt, or an interactive prompt.
-
-By default this runs as a DRY RUN: it finds a bookable train and builds the
-reservation request but does not send it. Pass --live to actually place the
-hold on your account.
+Credentials come from the KORAIL_ID and KORAIL_PASSWORD environment variables,
+korail_credentials.txt, or an interactive prompt. --id overrides the member ID.
 
 Example:
     python korail_reserve.py --dep 서울 --arr 부산 --date 20261010 \
@@ -26,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 from korail_common import build_client, load_credentials
 from korail_desktop_alert import launch_alert
 from korail_notify import PRIORITY_DEFAULT, PRIORITY_URGENT, notify
-from korail_api import (
+from korail_py_sdk import (
     KorailApiError,
     KorailAuthError,
     KorailNoResultsError,

@@ -1,6 +1,6 @@
 # Korail app
 
-Windows Streamlit app using [`korail-api`](https://github.com/sontheo/KORAIL-py-SDK).
+Streamlit app for Windows and macOS using [KORAIL-py-SDK](https://github.com/sontheo/KORAIL-py-SDK).
 Source repository: https://github.com/FirstBright/update
 
 ## For users
@@ -69,9 +69,9 @@ No GitHub account, Git installation, or API key is needed to update.
 
 ## SDK integration
 
-The SDK is installed from the reviewed GitHub commit pinned in `requirements.txt`
-(no Git installation needed). Login, paginated direct-train search, and unpaid
-reservations use `korail_api`. Dry runs never submit reservations; only seat code
+The launcher installs the SDK release pinned in `requirements.txt` from PyPI.
+Login, paginated direct-train search, and unpaid reservations use `korail_py_sdk`.
+Dry runs preview the first eligible train. Only seat code
 `11` in the selected cabin is eligible. SDK maintenance/cooldown errors stop the
 run instead of being treated as sold-out trains. Ambiguous reservation failures
 are not retried. Live service acceptance has not been verified.
